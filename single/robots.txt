@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://sushanghimire.com.np/sitemap.xml
