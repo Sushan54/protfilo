@@ -1,1 +1,20 @@
-(()=>{"use strict";const $=s=>document.querySelector(s);const menu=$("#menuToggle"),nav=$("#mainNav");if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.setAttribute("aria-label",open?"Close navigation":"Open navigation")});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}));}const progress=$("#progress");const update=()=>{if(!progress)return;const max=document.documentElement.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?scrollY/max:0})`};addEventListener("scroll",update,{passive:true});update();if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll(".venture-card,.archive-item,.timeline-item,.tool-group,.thought-grid article,.section-heading,.work-note,.about-copy").forEach(el=>{el.classList.add("rv");io.observe(el)})}const copy=$("#copyEmail"),status=$("#copyStatus");if(copy){copy.addEventListener("click",async()=>{const email="ghimireh77123@gmail.com";try{await navigator.clipboard.writeText(email);status.textContent="Email address copied."}catch{status.textContent="Copy unavailable — use the email link."}})}})();
+(() => {
+ const menuButton=document.getElementById('menuButton');
+ const nav=document.getElementById('nav');
+ if(menuButton&&nav){
+  menuButton.addEventListener('click',()=>{
+   const open=nav.classList.toggle('open');
+   menuButton.setAttribute('aria-expanded',String(open));
+   menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  });
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+ }
+ const progress=document.getElementById('scrollProgress');
+ const update=()=>{if(!progress)return;const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';};
+ addEventListener('scroll',update,{passive:true});update();
+ const copy=document.getElementById('copyEmail'),toast=document.getElementById('toast');
+ if(copy)copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('ghimireh77123@gmail.com');if(toast){toast.textContent='Email copied to clipboard';toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2200);}}
+  catch(e){location.href='mailto:ghimireh77123@gmail.com';}
+ });
+})();
